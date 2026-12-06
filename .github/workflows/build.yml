@@ -1,0 +1,25 @@
+```yaml
+name: Build C++ Tasks
+
+on:
+  push:
+    branches: [ "главный", "main" ]
+  pull_request:
+    branches: [ "главный", "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile set_menu.cpp
+        run: g++ -std=c++17 -Wall -Wextra set_menu.cpp -o set_menu
+
+      - name: Compile task_3_1_player.cpp
+        run: g++ -std=c++17 -Wall -Wextra task_3_1_player.cpp -o task_3_1
+
+      - name: Compile task_3_2_time.cpp
+        run: g++ -std=c++17 -Wall -Wextra task_3_2_time.cpp -o task_3_2

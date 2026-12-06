@@ -1,11 +1,14 @@
-```yaml
 name: Build C++ Tasks
 
 on:
   push:
-    branches: [ "главный", "main" ]
+    branches:
+      - главный
+      - main
   pull_request:
-    branches: [ "главный", "main" ]
+    branches:
+      - главный
+      - main
 
 jobs:
   build:
